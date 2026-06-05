@@ -1,121 +1,145 @@
-# 📚 Study AI
+# Lumina — AI Study Assistant
+<img width="1917" height="814" alt="image" src="https://github.com/user-attachments/assets/627a74b4-d7e4-4f2d-8f21-64bb05a354f6" />
+<img width="1919" height="824" alt="image" src="https://github.com/user-attachments/assets/5ea5508f-f35a-4600-b411-f51c61d64408" />
+<img width="1919" height="867" alt="image" src="https://github.com/user-attachments/assets/76a09d1b-f71b-4976-97d0-687ce6edffb5" />
+<img width="756" height="794" alt="image" src="https://github.com/user-attachments/assets/f2790def-610f-463b-bedc-36808a697990" />
+<img width="1919" height="865" alt="image" src="https://github.com/user-attachments/assets/aca7c06d-8d4b-4244-b41c-aff0bc38c682" />
+<img width="1917" height="851" alt="image" src="https://github.com/user-attachments/assets/8f46c224-f7e7-43d5-85f5-1bd98156a215" />
+<img width="1919" height="842" alt="image" src="https://github.com/user-attachments/assets/040b1843-760a-4528-abfe-f851b7c29e4a" />
+<img width="1919" height="796" alt="image" src="https://github.com/user-attachments/assets/3ab1d699-45fa-4f42-aa45-15ed93e6aa97" />
 
-> Upload your study material. Learn, find answers, take tests, and quiz yourself — powered by AI.
 
----
-
-## Project Structure
-
-```
-study-ai/
-├── backend/         ← FastAPI (Python) — deploy to HuggingFace Spaces
-│   ├── main.py
-│   ├── routers/     ← upload, learn, answer, test, quiz
-│   ├── services/    ← extractor, embedder, retriever, llm
-│   ├── Dockerfile
-│   └── requirements.txt
-└── frontend/        ← Next.js — deploy to Vercel
-    ├── pages/       ← index, learn, answer, test, quiz
-    ├── components/  ← Sidebar
-    └── lib/api.js   ← all API calls
-```
+**Live Demo:**[Lumina-AI](https://lumina-frontend-ou7l.vercel.app)
 
 ---
 
-## Local Development
+## What is this?
 
-### 1. Backend
+Lumina is a full-stack AI study assistant that lets you upload PDF, DOCX or TXT files and interact with them intelligently. Ask any question and get the exact 
+sentence and page number. Generate test papers. Take timed quizzes with batch scoring. Get structured explanations of any topic — all sourced from your own material.
 
-```bash
-cd backend
-
-# Create virtual environment
-python -m venv venv
-source venv/bin/activate   # Windows: venv\Scripts\activate
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Set API keys
-cp .env.example .env
-# Edit .env and add your GROQ_API_KEY (free at console.groq.com)
-
-# Run
-uvicorn main:app --reload --port 7860
-```
-
-Backend will be at: http://localhost:7860  
-Swagger docs: http://localhost:7860/docs
-
-### 2. Frontend
-
-```bash
-cd frontend
-
-# Install
-npm install
-
-# Set API URL
-cp .env.example .env.local
-# .env.local already points to localhost:7860
-
-# Run
-npm run dev
-```
-
-Frontend will be at: http://localhost:3000
-
----
-
-## Deployment
-
-### Backend → HuggingFace Spaces
-
-1. Go to https://huggingface.co/new-space
-2. Choose **Docker** as SDK
-3. Clone the Space repo and copy the `backend/` folder contents into it
-4. In Space Settings → Variables, add:
-   - `GROQ_API_KEY` = your Groq key
-5. Push → auto-deploys
-6. Your API URL: `https://<username>-<space-name>.hf.space`
-
-### Frontend → Vercel
-
-```bash
-cd frontend
-npx vercel
-
-# When prompted, set environment variable:
-# NEXT_PUBLIC_API_URL = https://<your-space>.hf.space
-```
-
-Or connect GitHub repo to Vercel dashboard and add the env var there.
-
----
-
-## API Keys (Free)
-
-| Service | URL | Free Tier |
-|---|---|---|
-| Groq (LLM) | https://console.groq.com | ✅ Free, fast |
-| HuggingFace | https://huggingface.co/settings/tokens | ✅ Free inference |
+Built from scratch without any starter templates.
 
 ---
 
 ## Features
 
-| Mode | What it does |
+| Feature | Description |
 |---|---|
-| **Upload** | Accepts PDF, DOCX, TXT. Extracts text with page numbers. Builds FAISS vector index. |
-| **Learning** | Type a topic → get a structured explanation sourced from your material with page refs. |
-| **Answer Finder** | Ask any question → get the exact sentence + page number + paragraph location. |
-| **Test** | Generates MCQ / short-answer / mixed test papers. Toggle answer reveal per question. |
-| **Quiz** | Timed 30s-per-question quiz with scoring and explanations. |
+| Upload | PDF, DOCX, TXT — extracts text with exact page numbers |
+| Learning Mode | Ask about any topic, get a structured explanation with page references |
+| Answer Finder | Get the exact sentence and page number for any question |
+| Test Generator | Auto-generate MCQ, short answer or mixed test papers |
+| Quiz Mode | Timed quiz with batch system, scoring and full answer review |
+
+## Architecture
+
+User uploads file
+             ↓
+PyMuPDF extracts text + page numbers
+             ↓
+Sentence Transformers embed text chunks
+             ↓
+FAISS vector index stores embeddings
+             ↓
+User asks question → semantic search → top-k chunks retrieved
+             ↓
+Groq LLM (Llama 3.3 70B) generates answer with citations
+             ↓
+Response returned with exact page number and sentence
+---
 
 ---
 
 ## Tech Stack
 
-- **Backend**: FastAPI, PyMuPDF, sentence-transformers, FAISS, LangChain, Groq
-- **Frontend**: Next.js 14, Tailwind CSS, React Markdown
-- **Deployment**: HuggingFace Spaces (Docker) + Vercel
+| Layer | Technology |
+|---|---|
+| Frontend | Next.js, Tailwind CSS, deployed on Vercel |
+| Backend | Python, FastAPI, deployed on HuggingFace Spaces |
+| AI / ML | FAISS, Sentence Transformers, Groq LLM (Llama 3.3 70B) |
+| File Parsing | PyMuPDF, python-docx |
+| Infrastructure | Docker, HuggingFace Spaces, Vercel, GitHub |
+
+---
+
+## Local Development
+
+### Backend
+
+```bash
+cd backend
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+set GROQ_API_KEY=your_key_here
+uvicorn main:app --port 7860
+```
+
+Backend runs at: http://localhost:7860
+API docs at: http://localhost:7860/docs
+
+### Frontend
+
+```bash
+cd frontend
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+Frontend runs at: http://localhost:3000
+
+---
+
+## Project Structure
+lumina-ai/
+├── backend/
+│   ├── main.py
+│   ├── config.py
+│   ├── requirements.txt
+│   ├── Dockerfile
+│   ├── routers/
+│   │   ├── upload.py
+│   │   ├── learn.py
+│   │   ├── answer.py
+│   │   ├── test.py
+│   │   └── quiz.py
+│   └── services/
+│       ├── extractor.py
+│       ├── embedder.py
+│       ├── retriever.py
+│       └── llm.py
+└── frontend/
+├── pages/
+│   ├── index.js
+│   ├── learn.js
+│   ├── answer.js
+│   ├── test.js
+│   └── quiz.js
+├── components/
+│   └── Sidebar.js
+└── styles/
+└── globals.css
+---
+
+## Deployment
+
+### Backend → HuggingFace Spaces
+- SDK: Docker
+- Port: 7860
+- Set `GROQ_API_KEY` in Space secrets
+
+### Frontend → Vercel
+- Framework: Next.js
+- Set `NEXT_PUBLIC_API_URL` environment variable pointing to HuggingFace Space URL
+
+---
+
+## Author
+
+**Paras Panchal** — CS Student
+
+[GitHub](https://github.com/paras151206) · [LinkedIn](https://linkedin.com/in/paraspanchal1512)
+
+---

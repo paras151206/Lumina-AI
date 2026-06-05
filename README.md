@@ -34,20 +34,25 @@ Built from scratch without any starter templates.
 
 ## Architecture
 
-User uploads file
-             ↓
-PyMuPDF extracts text + page numbers
-             ↓
-Sentence Transformers embed text chunks
-             ↓
-FAISS vector index stores embeddings
-             ↓
-User asks question → semantic search → top-k chunks retrieved
-             ↓
-Groq LLM (Llama 3.3 70B) generates answer with citations
-             ↓
-Response returned with exact page number and sentence
----
+    User uploads PDF / DOCX / TXT
+            ↓
+    PyMuPDF extracts text block by block with page numbers
+            ↓
+    Text split into sentence-level chunks
+            ↓
+    Sentence Transformers (all-MiniLM-L6-v2) embed each chunk
+            ↓
+    FAISS vector index built and saved to disk
+            ↓
+    User asks a question
+            ↓
+    Query embedded → cosine similarity search over FAISS index
+            ↓
+    Top-k most relevant chunks retrieved with page metadata
+            ↓
+    Groq LLM (Llama 3.3 70B) generates answer grounded in retrieved chunks
+            ↓
+    Response returned with exact page number, paragraph and sentence
 
 ---
 
@@ -93,34 +98,35 @@ Frontend runs at: http://localhost:3000
 ---
 
 ## Project Structure
-lumina-ai/
-├── backend/
-│   ├── main.py
-│   ├── config.py
-│   ├── requirements.txt
-│   ├── Dockerfile
-│   ├── routers/
-│   │   ├── upload.py
-│   │   ├── learn.py
-│   │   ├── answer.py
-│   │   ├── test.py
-│   │   └── quiz.py
-│   └── services/
-│       ├── extractor.py
-│       ├── embedder.py
-│       ├── retriever.py
-│       └── llm.py
-└── frontend/
-├── pages/
-│   ├── index.js
-│   ├── learn.js
-│   ├── answer.js
-│   ├── test.js
-│   └── quiz.js
-├── components/
-│   └── Sidebar.js
-└── styles/
-└── globals.css
+
+    lumina-ai/
+    ├── backend/
+    │   ├── main.py
+    │   ├── config.py
+    │   ├── requirements.txt
+    │   ├── Dockerfile
+    │   ├── routers/
+    │   │   ├── upload.py
+    │   │   ├── learn.py
+    │   │   ├── answer.py
+    │   │   ├── test.py
+    │   │   └── quiz.py
+    │   └── services/
+    │       ├── extractor.py
+    │       ├── embedder.py
+    │       ├── retriever.py
+    │       └── llm.py
+    └── frontend/
+        ├── pages/
+        │   ├── index.js
+        │   ├── learn.js
+        │   ├── answer.js
+        │   ├── test.js
+        │   └── quiz.js
+        ├── components/
+        │   └── Sidebar.js
+        └── styles/
+            └── globals.css
 ---
 
 ## Deployment

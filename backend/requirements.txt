@@ -1,0 +1,16 @@
+fastapi==0.111.0
+uvicorn==0.29.0
+python-multipart==0.0.9
+# PyMuPDF: use unpinned so pip picks the pre-built wheel for your Python version
+PyMuPDF>=1.24.0
+python-docx==1.1.2
+langchain==0.2.1
+langchain-community==0.2.1
+langchain-huggingface==0.0.3
+sentence-transformers>=2.7.0
+# faiss-cpu: use >=1.7.4 — avoids versions that require manual compilation
+faiss-cpu>=1.7.4
+groq>=0.8.0
+pydantic==2.7.1
+aiofiles==23.2.1
+numpy>=1.24.0

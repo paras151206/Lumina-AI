@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+venv/
+.venv/
+
+# Data — never commit uploaded files or indexes
+backend/data/
+
+# Binary files
+*.faiss
+*.meta
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+frontend/.env.local
+
+# Misc
+.DS_Store
+*.log
+.vercel
